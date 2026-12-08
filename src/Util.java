@@ -5,8 +5,8 @@ public class Util {
     private static Scanner kb = new Scanner(System.in);
     private static Random rng = new Random();
 
-    public static void print(String text) {
-        System.out.print(text);
+    public static void println(String text) {
+        System.out.println(text);
     }
 
     public static void println() {
@@ -25,5 +25,4 @@ public class Util {
     public static boolean matches(String input, String answer) {
         return input.toLowerCase().contains(answer.toLowerCase());
     } 
-}
-    // Shortcut helpers. Everything here is static, so no object is needed.
+}  // Shortcut helpers. Everything here is static, so no object is needed.
