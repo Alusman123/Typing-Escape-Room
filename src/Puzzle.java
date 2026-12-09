@@ -1,5 +1,4 @@
-public abstract class Puzzle {
-    // Shared by ALL puzzles, not owned by one object
+public abstract class Puzzle { // Shared by ALL puzzles, not owned by one object
     private static int solved = 0;
     private static int wrongCount = 0;
 
@@ -16,9 +15,11 @@ public abstract class Puzzle {
         this(name, "");
     }
 
-    public abstract boolean play(GameTimer timer); // Abstract method: no body here, every subclass MUST write its own
+    // Abstract method: no body here, every subclass MUST write its own
+    public abstract boolean play(GameTimer timer); 
 
-    protected void wrong(GameTimer timer) { // Method overloading: wrong(t) costs 5s per phase, wrong(t, secs) is custom
+    // Method overloading: wrong(t) costs 5s per phase, wrong(t, secs) is custom
+    protected void wrong(GameTimer timer) {
         wrong(timer, 5 * timer.getPhase());
     }
 
@@ -34,9 +35,9 @@ public abstract class Puzzle {
     }
 
     // Asks one random question from the bank. bank[phase][question][0 = question, 1 = answer]
-    protected boolean quiz(GameTimer timer, String[][][] bank) {
+    protected boolean quiz(GameTimer timer, String[][][] bank) { 
         String[][] pool = bank[timer.getPhase() - 1];
-        String[] q = pool[Util.rand(0, pool.length - 1)];
+        String[] q = pool[Util.random(0, pool.length - 1)];
         Util.println("[" + timer + "] " + q[0]);
         return Util.matches(Util.ask("> "), q[1]);
     }
@@ -53,4 +54,6 @@ public abstract class Puzzle {
         solved = 0;
         wrongCount = 0;
     }
-} // This is the abstract parent class for all puzzles. Its where all shared data and methods of the puzzles.
+} 
+// This is the abstract parent class for all puzzles.
+// Its where all shared data and methods of the puzzles.
